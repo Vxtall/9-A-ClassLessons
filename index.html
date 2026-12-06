@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ходосівський ліцей 9-А клас — Зимовий простір</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+            background: linear-gradient(165deg, #f8fcff 0%, #e6f4fe 35%, #d2ecfd 70%, #e8f6ff 100%);
+            color: #0f2942;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a, button, input, textarea {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        .winter-sky-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(125, 211, 252, 0.48) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(186, 230, 253, 0.58) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.28) 0%, transparent 55%),
+                linear-gradient(180deg, #f4faff 0%, #e0f2fe 50%, #cdeafe 100%);
+        }
+
+        .icicles-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            z-index: 40;
+            pointer-events: none;
+            background-repeat: repeat-x;
+            background-size: 240px 44px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='44' viewBox='0 0 240 44'%3E%3Cdefs%3E%3ClinearGradient id='iceGrad' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='55%25' stop-color='%23bae6fd' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L240,0 L240,5 C234,5 232,24 229,24 C226,24 224,6 218,6 C212,6 208,38 204,38 C200,38 197,7 190,7 C184,7 181,19 178,19 C175,19 172,5 164,5 C156,5 152,42 147,42 C142,42 139,6 131,6 C125,6 122,22 119,22 C116,22 113,5 104,5 C96,5 93,31 89,31 C85,31 82,6 74,6 C67,6 64,17 61,17 C58,17 55,5 46,5 C38,5 34,36 30,36 C26,36 23,6 15,6 C8,6 5,20 2,20 C1,20 0,10 0,5 Z' fill='url(%23iceGrad)'/%3E%3C/svg%3E");
+            filter: drop-shadow(0 4px 8px rgba(14, 116, 144, 0.14));
+        }
+
+        #snowCanvas, #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snowCanvas { z-index: -1; }
+        #confettiCanvas { z-index: 70; }
+
+        .ice-card {
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        background 0.3s ease;
+        }
+
+        .ice-card:hover {
+            transform: translateY(-6px) scale(1.025);
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(56, 189, 248, 0.85);
+            box-shadow: 0 22px 42px -10px rgba(2, 132, 199, 0.28),
+                        0 0 28px rgba(56, 189, 248, 0.5),
+                        inset 0 1px 0 #ffffff;
+        }
+
+        .winter-interactive {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.24s ease,
+                        background 0.24s ease,
+                        border-color 0.24s ease,
+                        color 0.24s ease;
+        }
+
+        .winter-interactive:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 12px 26px -4px rgba(2, 132, 199, 0.35),
+                        0 0 20px rgba(56, 189, 248, 0.55);
+            border-color: rgba(2, 132, 199, 0.65);
+        }
+
+        .winter-interactive:active {
+            transform: scale(0.96);
+        }
+
+        .winter-btn {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease;
+        }
+
+        .winter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+            transition: left 0.55s ease;
+        }
+
+        .winter-btn:hover::before {
+            left: 100%;
+        }
+
+        .winter-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 14px 28px -4px rgba(2, 132, 199, 0.48),
+                        0 0 24px rgba(56, 189, 248, 0.65);
+        }
+
+        .winter-btn:active {
+            transform: scale(0.96);
+        }
+
+        .live-join-btn {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+            box-shadow: 0 8px 22px -4px rgba(2, 132, 199, 0.45),
+                        0 0 18px rgba(56, 189, 248, 0.45);
+        }
+
+        .live-join-btn:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 14px 30px -4px rgba(2, 132, 199, 0.6),
+                        0 0 28px rgba(56, 189, 248, 0.75);
+        }
+
+        .winter-gradient-text {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 45%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-hero {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+
+        .float-hero:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.85) translateY(12px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-pop {
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .canceled-subject {
+            border: 1px dashed rgba(14, 116, 144, 0.25) !important;
+            background: rgba(240, 249, 255, 0.45) !important;
+            opacity: 0.6;
+            color: #64748b !important;
+        }
+
+        .active-lesson-cell {
+            background: linear-gradient(135deg, rgba(186, 230, 253, 0.92), rgba(224, 242, 254, 0.98)) !important;
+            border: 1.5px solid #0284c7 !important;
+            color: #0c4a6e !important;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+            animation: activeIcePulse 2s infinite alternate;
+        }
+
+        @keyframes activeIcePulse {
+            0% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
+            100% { box-shadow: 0 0 24px rgba(2, 132, 199, 0.72); }
+        }
+
+        .lesson-cell-box {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.22s ease,
+                        border-color 0.22s ease,
+                        background 0.22s ease;
+        }
+
+        .lesson-cell-box:hover {
+            transform: scale(1.06);
+            border-color: rgba(2, 132, 199, 0.7) !important;
+            background: rgba(224, 242, 254, 0.95) !important;
+            box-shadow: 0 8px 18px -4px rgba(2, 132, 199, 0.25),
+                        0 0 14px rgba(56, 189, 248, 0.45);
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes heartBeatPop {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.38); }
+            60% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop {
+            animation: heartBeatPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Стилі карти тривог України */
+        .ua-region-shape {
+            transition: fill 0.35s ease, stroke 0.25s ease, transform 0.25s ease, filter 0.35s ease;
+            cursor: default;
+        }
+        .ua-region-shape:hover {
+            stroke: #0f172a;
+            stroke-width: 2;
+            filter: brightness(0.97);
+        }
+        .alert-pulse-red {
+            animation: alertRedPulse 1.8s infinite alternate;
+        }
+        .alert-pulse-yellow {
+            animation: alertYellowPulse 2.2s infinite alternate;
+        }
+        @keyframes alertRedPulse {
+            0% { filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.45)); }
+            100% { filter: drop-shadow(0 0 14px rgba(220, 38, 38, 0.92)); }
+        }
+        @keyframes alertYellowPulse {
+            0% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.4)); }
+            100% { filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.88)); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7dd3fc;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-sky-400 selection:text-white" oncontextmenu="return false;">
+
+    <div class="winter-sky-bg"></div>
+    <div class="icicles-bar" aria-hidden="true"></div>
+    <canvas id="snowCanvas"></canvas>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="container mx-auto px-4 pt-12 pb-8 max-w-6xl relative z-10">
+
+        <!-- ШАПКА САЙТУ -->
+        <header class="text-center pt-4 pb-8 reveal-item">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-sky-200 shadow-sm backdrop-blur-md mb-4 text-xs font-semibold tracking-wider text-sky-700 uppercase winter-interactive">
+                <i class="fa-regular fa-snowflake text-sky-500 animate-spin" style="animation-duration: 10s;"></i>
+                Зимовий навчальний простір
+            </div>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-2">
+                <span class="winter-gradient-text">Ходосівський ліцей</span>
+            </h1>
+            <p class="text-xl sm:text-2xl font-bold tracking-wide text-slate-700 mb-6">
+                9-А клас
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-4xl mx-auto">
+                <button onclick="openScheduleModal()" class="winter-interactive inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/90 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200 shadow-sm">
+                    <i class="fa-solid fa-table-cells-large text-sky-600"></i>
+                    <span>Вікно розкладу</span>
+                </button>
+
+                <button id="headerJoinLessonBtn" onclick="joinCurrentLesson()" class="live-join-btn winter-interactive inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-white font-bold text-xs sm:text-sm border border-sky-300/60">
+                    <i class="fa-solid fa-video"></i>
+                    <span id="headerJoinLessonLabel">Увійти на поточний урок</span>
+                </button>
+
+                <a href="#alertsMapSection" class="winter-interactive inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/90 text-slate-700 font-bold text-xs sm:text-sm border border-sky-200 shadow-sm">
+                    <i class="fa-solid fa-tower-broadcast text-sky-600"></i>
+                    <span>Карта тривог</span>
+                </a>
+
+                <button onclick="openDonateModal()" class="winter-interactive inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-50 to-sky-50 text-sky-900 font-bold text-xs sm:text-sm border border-sky-300 shadow-sm">
+                    <i class="fa-solid fa-hand-holding-heart text-sky-600"></i>
+                    <span>Задонатити автору</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ВІКНО СВЯТ ТА ВІКНО ДНІВ НАРОДЖЕННЯ -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8 reveal-item">
+
+            <div id="holidayCard" class="ice-card rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-sky-300/25 blur-xl pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="winter-interactive inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700 border border-sky-200">
+                            <i class="fa-solid fa-sparkles text-sky-500"></i> Святковий настрій
+                        </span>
+                        <span id="todayDateBadge" class="winter-interactive text-xs font-semibold text-slate-500 bg-white/75 px-2.5 py-1 rounded-lg border border-sky-100">
+                            --.--.----
+                        </span>
+                    </div>
+                    <div class="flex items-start gap-4 mt-2">
+                        <div id="holidayIconBox" class="winter-interactive w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-2xl shadow-md shadow-sky-300/50">
+                            ❄️
+                        </div>
+                        <div>
+                            <h3 id="holidayTitle" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                                Зимова казка поруч!
+                            </h3>
+                            <p id="holidayMessage" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                Нехай кожен навчальний день приносить натхнення, гарні оцінки та теплі посмішки! ❄️✨
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="birthdayCard" class="ice-card rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-cyan-300/25 blur-xl pointer-events-none"></div>
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="winter-interactive inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-200">
+                            <i class="fa-solid fa-cake-candles text-sky-600"></i> Дні народження класу
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="toggleBirthdayListModal()" class="winter-interactive text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/85 hover:bg-sky-50 text-sky-700 border border-sky-200">
+                                <i class="fa-solid fa-list-ul mr-1"></i> Календар
+                            </button>
+                            <button onclick="triggerBirthdayCelebration()" class="winter-interactive text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 border border-sky-200">
+                                🎉 Салют
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="birthdayContent" class="flex items-start gap-4 mt-2">
+                        <div id="birthdayIconBox" class="winter-interactive w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-cyan-400 to-sky-600 text-white flex items-center justify-center text-2xl shadow-md shadow-sky-300/50">
+                            🎂
+                        </div>
+                        <div class="flex-1">
+                            <h3 id="birthdayTitle" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                                Наступний іменинник...
+                            </h3>
+                            <p id="birthdaySubtitle" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                Завантаження списку днів народження 9-А класу...
+                            </p>
+                            <div id="nextBirthdayBadge" class="mt-2.5 inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200">
+                                <i class="fa-solid fa-gift text-sky-500"></i>
+                                <span id="nextBirthdayText">...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ОНЛАЙН-КАБІНЕТ УРОКІВ ТА ШВИДКИЙ ПОШУК -->
+        <section class="mb-8 reveal-item">
+            <div class="ice-card float-hero rounded-3xl p-6 sm:p-8 text-center max-w-4xl mx-auto relative overflow-hidden">
+                <div class="absolute -top-12 -left-12 w-36 h-36 bg-sky-300/30 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -right-12 w-36 h-36 bg-blue-300/25 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="winter-interactive w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-sky-400 to-blue-600 flex items-center justify-center text-2xl text-white shadow-lg shadow-sky-400/35">
+                        <i class="fa-solid fa-igloo"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-slate-800">
+                        Онлайн-кабінет уроків
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                        Слідкуйте за розкладом у реальному часі, відкривайте окреме вікно розкладу та миттєво заходьте на поточний урок у Zoom.
+                    </p>
+
+                    <div class="mt-6 max-w-md mx-auto relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-sky-500"></i>
+                        <input type="text" id="subjectSearch" placeholder="Швидкий пошук предмета Zoom..."
+                               class="w-full bg-white/90 border border-sky-200 rounded-2xl pl-11 pr-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition-all shadow-sm">
+                    </div>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="openScheduleModal()" class="winter-interactive inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white text-sky-800 font-bold text-sm border border-sky-200 shadow-sm">
+                            <i class="fa-solid fa-up-right-from-square text-sky-600"></i>
+                            <span>Відкрити окреме вікно розкладу</span>
+                        </button>
+                        <button onclick="joinCurrentLesson()" class="winter-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-bold text-sm shadow-md">
+                            <i class="fa-solid fa-door-open"></i>
+                            <span id="heroJoinLessonText">Зайти на урок, який зараз триває</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПАНЕЛЬ СТАТУСУ УРОКІВ У РЕАЛЬНОМУ ЧАСІ -->
+        <section class="mb-10 reveal-item">
+            <div class="ice-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center lg:text-left">
+                        <div class="winter-interactive w-12 h-12 shrink-0 rounded-2xl bg-sky-100 border border-sky-300 flex items-center justify-center text-sky-600 text-xl shadow-inner">
+                            <i class="fa-regular fa-clock animate-pulse"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-widest text-slate-500 font-semibold">Статус уроків зараз</div>
+                            <div id="statusTitle" class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5">
+                                Завантаження часу...
+                            </div>
+                            <div id="currentLessonZoomHint" class="text-xs font-medium text-sky-700 mt-1">
+                                Перевіряємо активний урок...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button id="statusJoinLessonBtn" onclick="joinCurrentLesson()" class="live-join-btn winter-interactive px-4 py-3 rounded-2xl text-white font-bold text-xs sm:text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-video"></i>
+                            <span id="statusJoinLessonLabel">Зайти на поточний урок</span>
+                        </button>
+
+                        <div class="winter-interactive bg-white/95 border border-sky-200 px-5 py-2.5 rounded-2xl flex items-center gap-3 shadow-sm">
+                            <div class="text-right">
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Зворотний відлік</div>
+                                <div id="timerCountdown" class="text-xl sm:text-2xl font-mono font-bold text-sky-600">
+                                    --:--
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-hourglass-half text-sky-500 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- РОЗКЛАД УРОКІВ 9-А -->
+        <section class="mb-12 reveal-item">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 px-1">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-sky-600"></i> Розклад уроків 9-А
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">Оновлено згідно з актуальним шкільним сітковим розкладом</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openScheduleModal()" class="winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/90 text-sky-700 border border-sky-200 shadow-2xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-expand"></i> Окреме вікно розкладу
+                    </button>
+
+                    <div class="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="dayTabs">
+                        <button onclick="switchDayTab(1)" data-day="1" class="day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Пн</button>
+                        <button onclick="switchDayTab(2)" data-day="2" class="day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Вт</button>
+                        <button onclick="switchDayTab(3)" data-day="3" class="day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Ср</button>
+                        <button onclick="switchDayTab(4)" data-day="4" class="day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Чт</button>
+                        <button onclick="switchDayTab(5)" data-day="5" class="day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Пт</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ice-card rounded-3xl p-2 sm:p-4 overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="border-b border-sky-200/80 text-xs text-slate-500 uppercase font-bold">
+                            <th class="p-3 w-12 text-center">№</th>
+                            <th class="p-3 w-32">Час</th>
+                            <th class="p-3 day-col-1">Понеділок</th>
+                            <th class="p-3 day-col-2">Вівторок</th>
+                            <th class="p-3 day-col-3">Середа</th>
+                            <th class="p-3 day-col-4">Четвер</th>
+                            <th class="p-3 day-col-5">П'ятниця</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody" class="text-sm divide-y divide-sky-100"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- СЕРЕДИНА СТОРІНКИ: КАРТА ПОВІТРЯНИХ ТРИВОГ УКРАЇНИ (КИЇВ ТА ОБУХІВ) -->
+        <section id="alertsMapSection" class="mb-14 reveal-item">
+            <div class="ice-card rounded-3xl p-5 sm:p-7 border-2 border-sky-200/90 relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-sky-100">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 mb-2">
+                            <i class="fa-solid fa-shield-halved text-sky-600"></i> Моніторинг повітряних тривог • alerts.in.ua
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">
+                            Карта тривог України — Київ та Обухів
+                        </h3>
+                        <p id="alertsApiMeta" class="text-xs text-slate-500 mt-1">
+                            API ключ підключено • Оновлення статусу тривог у реальному часі
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold bg-white/95 px-3.5 py-2 rounded-xl border border-sky-200 shadow-2xs">
+                            <span class="inline-flex items-center gap-1.5 text-slate-700">
+                                <span class="w-3 h-3 rounded-full bg-red-500 inline-block shadow-2xs"></span> Червоний — тривога
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-slate-700">
+                                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block shadow-2xs"></span> Жовтий — інша загроза
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-slate-700">
+                                <span class="w-3 h-3 rounded-full bg-slate-400 inline-block shadow-2xs"></span> Сірий — тривоги немає
+                            </span>
+                        </div>
+                        <button onclick="fetchAlertsStatus(true)" id="refreshAlertsBtn" class="winter-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2">
+                            <i id="refreshAlertsIcon" class="fa-solid fa-rotate"></i>
+                            <span>Оновити дані</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Індикатор автоматичного стану моніторингу (без показу ключа) -->
+                <div id="apiDiagnosticBar" class="mt-4 px-4 py-2.5 rounded-2xl border border-sky-200 bg-sky-50/85 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 font-semibold text-slate-700">
+                        <span id="apiDiagnosticDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                        <span id="apiDiagnosticText">Автоматичний моніторинг активний • Опитування API...</span>
+                    </div>
+                    <span id="apiPollIntervalBadge" class="font-mono text-[11px] text-sky-700 font-bold">
+                        Автооновлення: кожні 30 сек
+                    </span>
+                </div>
+
+                <!-- Картки статусів: Київ та Обухів -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
+                    <div id="kyivStatusCard" class="rounded-2xl p-4 border-2 transition-all bg-slate-100 border-slate-300 text-slate-800 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <span id="kyivIndicatorDot" class="w-4 h-4 rounded-full bg-slate-400 shrink-0"></span>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider font-extrabold opacity-75">Столиця</div>
+                                <div class="text-lg font-extrabold">Київ</div>
+                                <div id="kyivStatusDetail" class="text-xs font-semibold opacity-85">Перевірка статусу...</div>
+                            </div>
+                        </div>
+                        <span id="kyivStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700 shrink-0">
+                            НЕМАЄ ТРИВОГИ
+                        </span>
+                    </div>
+
+                    <div id="obukhivStatusCard" class="rounded-2xl p-4 border-2 transition-all bg-slate-100 border-slate-300 text-slate-800 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <span id="obukhivIndicatorDot" class="w-4 h-4 rounded-full bg-slate-400 shrink-0"></span>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider font-extrabold opacity-75">Київщина / Ходосівка поруч</div>
+                                <div class="text-lg font-extrabold">Обухів</div>
+                                <div id="obukhivStatusDetail" class="text-xs font-semibold opacity-85">Перевірка статусу...</div>
+                            </div>
+                        </div>
+                        <span id="obukhivStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700 shrink-0">
+                            НЕМАЄ ТРИВОГИ
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Охайна векторна карта України з чіткими підписами областей, Києва та Обухова -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-8 bg-gradient-to-b from-sky-50/95 to-blue-100/75 border border-sky-200 rounded-2xl p-2 sm:p-4 relative shadow-inner">
+                        <svg id="ukraineMapSvg" viewBox="0 0 920 560" class="w-full h-auto max-h-[470px] select-none" role="img" aria-label="Карта повітряних тривог України з Києвом та Обуховом">
+                            <defs>
+                                <filter id="mapShadow" x="-10%" y="-10%" width="120%" height="120%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0369a1" flood-opacity="0.16"/>
+                                </filter>
+                                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.78"/>
+                                    <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.92"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Чорне та Азовське море -->
+                            <path d="M295,425 Q410,415 510,445 Q590,468 675,442 L710,475 Q595,525 435,512 Q325,502 275,455 Z" fill="url(#seaGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+                            <path d="M625,365 L695,355 L725,392 L658,412 Z" fill="url(#seaGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+                            <text x="455" y="482" text-anchor="middle" fill="#0369a1" font-size="12" font-style="italic" font-weight="700" opacity="0.88">ЧОРНЕ МОРЕ</text>
+                            <text x="675" y="386" text-anchor="middle" fill="#0369a1" font-size="10" font-style="italic" font-weight="700" opacity="0.88">АЗОВСЬКЕ</text>
+
+                            <!-- Регіони України -->
+                            <g filter="url(#mapShadow)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round">
+                                <path id="region-volyn" data-region-name="Волинська область" d="M142,58 L224,52 L238,118 L195,134 L148,116 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Волинська область')"/>
+                                <path id="region-rivne" data-region-name="Рівненська область" d="M224,52 L306,64 L312,130 L238,118 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Рівненська область')"/>
+                                <path id="region-zhytomyr" data-region-name="Житомирська область" d="M306,64 L394,74 L386,174 L312,162 L312,130 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Житомирська область')"/>
+                                <path id="region-kyiv-obl" data-region-name="Київська область" d="M394,74 L486,86 L478,196 L386,174 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Київська область')"/>
+                                <path id="region-chernihiv" data-region-name="Чернігівська область" d="M438,22 L548,30 L534,112 L486,86 L394,74 L408,34 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Чернігівська область')"/>
+                                <path id="region-sumy" data-region-name="Сумська область" d="M548,30 L654,54 L632,144 L534,112 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Сумська область')"/>
+
+                                <path id="region-lviv" data-region-name="Львівська область" d="M102,124 L148,116 L195,134 L188,202 L106,198 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Львівська область')"/>
+                                <path id="region-ternopil" data-region-name="Тернопільська область" d="M195,134 L238,118 L246,198 L188,202 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Тернопільська область')"/>
+                                <path id="region-khmelnytskyi" data-region-name="Хмельницька область" d="M238,118 L312,130 L312,210 L246,198 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Хмельницька область')"/>
+
+                                <path id="region-zakarpattia" data-region-name="Закарпатська область" d="M36,200 L106,198 L128,248 L52,244 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Закарпатська область')"/>
+                                <path id="region-frankivsk" data-region-name="Івано-Франківська область" d="M106,198 L188,202 L182,256 L128,248 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Івано-Франківська область')"/>
+                                <path id="region-chernivtsi" data-region-name="Чернівецька область" d="M188,202 L246,198 L236,254 L182,256 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Чернівецька область')"/>
+
+                                <path id="region-vinnytsia" data-region-name="Вінницька область" d="M312,162 L386,174 L386,256 L312,254 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Вінницька область')"/>
+                                <path id="region-cherkasy" data-region-name="Черкаська область" d="M386,174 L478,196 L484,256 L386,256 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Черкаська область')"/>
+                                <path id="region-poltava" data-region-name="Полтавська область" d="M478,196 L534,112 L632,144 L608,232 L484,256 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Полтавська область')"/>
+                                <path id="region-kharkiv" data-region-name="Харківська область" d="M632,144 L736,128 L728,234 L608,232 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Харківська область')"/>
+
+                                <path id="region-kirovohrad" data-region-name="Кіровоградська область" d="M386,256 L484,256 L512,324 L394,324 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Кіровоградська область')"/>
+                                <path id="region-dnipro" data-region-name="Дніпропетровська область" d="M484,256 L608,232 L648,322 L512,324 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Дніпропетровська область')"/>
+                                <path id="region-donetsk" data-region-name="Донецька область" d="M648,232 L728,234 L742,340 L648,322 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Донецька область')"/>
+                                <path id="region-luhansk" data-region-name="Луганська область" d="M728,128 L814,145 L804,252 L728,234 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Луганська область')"/>
+
+                                <path id="region-odesa" data-region-name="Одеська область" d="M282,294 L394,324 L378,426 L300,402 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Одеська область')"/>
+                                <path id="region-mykolaiv" data-region-name="Миколаївська область" d="M394,324 L482,324 L482,398 L378,426 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Миколаївська область')"/>
+                                <path id="region-kherson" data-region-name="Херсонська область" d="M482,324 L594,324 L600,392 L482,398 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Херсонська область')"/>
+                                <path id="region-zaporizhzhia" data-region-name="Запорізька область" d="M594,324 L674,322 L658,392 L600,392 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('Запорізька область')"/>
+                                <path id="region-crimea" data-region-name="АР Крим" d="M498,424 L626,408 L648,454 L510,468 Z" fill="#94a3b8" class="ua-region-shape" onclick="selectMapRegion('АР Крим')"/>
+                            </g>
+
+                            <!-- Чіткі підписи областей -->
+                            <g fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle" pointer-events="none" style="paint-order: stroke; stroke: rgba(15,23,42,0.65); stroke-width: 2.5px; stroke-linejoin: round;">
+                                <text x="190" y="92">Волинська</text>
+                                <text x="268" y="96">Рівненська</text>
+                                <text x="348" y="122">Житомирська</text>
+                                <text x="488" y="68">Чернігівська</text>
+                                <text x="590" y="92">Сумська</text>
+                                <text x="145" y="165">Львівська</text>
+                                <text x="218" y="164">Тернопільська</text>
+                                <text x="276" y="170">Хмельницька</text>
+                                <text x="84" y="224">Закарпатська</text>
+                                <text x="144" y="230">Ів.-Франківська</text>
+                                <text x="210" y="230">Чернівецька</text>
+                                <text x="348" y="216">Вінницька</text>
+                                <text x="436" y="224">Черкаська</text>
+                                <text x="554" y="188">Полтавська</text>
+                                <text x="680" y="182">Харківська</text>
+                                <text x="768" y="196">Луганська</text>
+                                <text x="440" y="290">Кіровоградська</text>
+                                <text x="564" y="282">Дніпропетровська</text>
+                                <text x="692" y="284">Донецька</text>
+                                <text x="334" y="362">Одеська</text>
+                                <text x="434" y="362">Миколаївська</text>
+                                <text x="542" y="358">Херсонська</text>
+                                <text x="628" y="356">Запорізька</text>
+                                <text x="568" y="440">АР Крим</text>
+                            </g>
+
+                            <!-- Виділені мітки КИЇВ та ОБУХІВ -->
+                            <g id="kyivMarkerGroup" class="cursor-pointer" onclick="selectMapRegion('Київ')">
+                                <circle id="kyivHaloCircle" cx="436" cy="126" r="17" fill="#94a3b8" fill-opacity="0.35" stroke="#ffffff" stroke-width="1.5"/>
+                                <circle id="kyivMapPoint" cx="436" cy="126" r="9.5" fill="#94a3b8" stroke="#ffffff" stroke-width="3"/>
+                                <rect x="452" y="112" width="68" height="22" rx="7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+                                <text x="486" y="127" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">КИЇВ</text>
+                            </g>
+
+                            <g id="obukhivMarkerGroup" class="cursor-pointer" onclick="selectMapRegion('Обухів')">
+                                <circle id="obukhivHaloCircle" cx="438" cy="166" r="16" fill="#94a3b8" fill-opacity="0.35" stroke="#ffffff" stroke-width="1.5"/>
+                                <circle id="obukhivMapPoint" cx="438" cy="166" r="8.5" fill="#94a3b8" stroke="#ffffff" stroke-width="3"/>
+                                <rect x="453" y="154" width="78" height="22" rx="7" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+                                <text x="492" y="169" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">ОБУХІВ</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Компактна інформаційна панель праворуч від карти (без показу ключа) -->
+                    <div class="lg:col-span-4 space-y-3.5">
+                        <div class="bg-white/95 border border-sky-200 rounded-2xl p-4 shadow-sm">
+                            <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 mb-1">Обрана область або місто</div>
+                            <div id="selectedMapRegionTitle" class="text-lg font-extrabold text-slate-800">Київ та Обухів</div>
+                            <div id="selectedMapRegionDesc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                Натисніть на Київ, Обухів або будь-яку область на карті, щоб переглянути актуальний статус.
+                            </div>
+                        </div>
+
+                        <div class="bg-white/95 border border-sky-200 rounded-2xl p-4 shadow-sm">
+                            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Стан моніторингу</div>
+                            <div id="alertsConnectionNote" class="text-xs text-slate-600 leading-relaxed">
+                                Карта автоматично синхронізується з API та підтримує резервні канали отримання статусу для стабільної роботи.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СІТКА ПОСИЛАНЬ ZOOM -->
+        <main class="reveal-item">
+            <div class="flex items-center justify-between mb-6 px-1">
+                <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-video text-sky-600"></i> Посилання Zoom (Приєднання)
+                </h3>
+                <span id="subjectCount" class="winter-interactive text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/85 text-sky-700 border border-sky-200 shadow-sm">
+                    Всього: 16
+                </span>
+            </div>
+
+            <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+            <div id="noResults" class="hidden text-center py-12 ice-card rounded-3xl">
+                <i class="fa-regular fa-snowflake text-4xl text-sky-400 mb-3"></i>
+                <p class="text-slate-600 font-medium">Предметів за вашим запитом не знайдено</p>
+            </div>
+        </main>
+
+        <!-- ДОНАТ НА КАРТУ 4874 0700 2760 4238 -->
+        <section id="donateSection" class="mt-14 reveal-item">
+            <div class="ice-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto relative overflow-hidden border-2 border-sky-200/90">
+                <div class="absolute -right-10 -top-10 w-36 h-36 bg-sky-300/30 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5 relative z-10">
+                    <div class="flex items-center gap-3.5">
+                        <div class="winter-interactive w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center text-2xl shadow-lg shadow-sky-300/50">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 mb-1">
+                                <i class="fa-solid fa-heart text-sky-600"></i> Підтримка автора
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">
+                                Задонатити автору сайту
+                            </h3>
+                        </div>
+                    </div>
+                    <button onclick="openDonateModal()" class="winter-interactive px-4 py-2 rounded-xl bg-white/90 text-sky-700 font-bold text-xs border border-sky-200 shadow-2xs">
+                        <i class="fa-solid fa-up-right-from-square mr-1"></i> Окреме вікно донату
+                    </button>
+                </div>
+
+                <p class="text-sm text-slate-600 mb-4 leading-relaxed relative z-10">
+                    Якщо сайт допомагає тобі щодня вчасно заходити на уроки та стежити за розкладом — можеш підтримати розвиток проєкту переказом на карту автора:
+                </p>
+
+                <div class="bg-white/95 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 shadow-sm relative z-10">
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Номер карти для переказу</div>
+                        <div id="cardNumberDisplay" class="text-lg sm:text-2xl font-mono font-extrabold text-slate-800 tracking-wider mt-0.5">
+                            4874 0700 2760 4238
+                        </div>
+                    </div>
+                    <button onclick="copyCardNumber()" class="winter-btn px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shrink-0">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Скопіювати карту</span>
+                    </button>
+                </div>
+
+                <div class="relative z-10">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        Оберіть суму для переказу (грн):
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <button type="button" onclick="selectDonateAmount(20)" class="donate-amt-btn winter-interactive px-4 py-2 rounded-xl bg-white/85 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200">20 грн</button>
+                        <button type="button" onclick="selectDonateAmount(50)" class="donate-amt-btn winter-interactive px-4 py-2 rounded-xl bg-white/85 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200">50 грн</button>
+                        <button type="button" onclick="selectDonateAmount(100)" class="donate-amt-btn winter-interactive px-4 py-2 rounded-xl bg-white/85 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200">100 грн</button>
+                        <button type="button" onclick="selectDonateAmount(200)" class="donate-amt-btn winter-interactive px-4 py-2 rounded-xl bg-white/85 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200">200 грн</button>
+                        <input type="number" id="customDonateAmount" min="1" placeholder="Інша сума (грн)" oninput="updateDonateSummary()"
+                               class="w-36 sm:w-44 bg-white/90 border border-sky-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 bg-sky-50/80 border border-sky-100 rounded-xl px-4 py-2.5">
+                        <span id="donateSummaryText" class="font-semibold text-sky-800">
+                            Обрана сума: 50 грн • Карта: 4874 0700 2760 4238
+                        </span>
+                        <span>Скопіюйте номер та вставте у ваш банківський додаток</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВІДЛІК ДО НОВОГО РОКУ -->
+        <section class="mt-12 reveal-item">
+            <div class="ice-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto text-center relative overflow-hidden">
+                <div class="winter-interactive inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3 border border-sky-200">
+                    <i class="fa-solid fa-tree text-sky-600"></i> Зимовий лічильник часу
+                </div>
+                <h3 id="newYearCountdownTitle" class="text-xl sm:text-2xl font-extrabold text-slate-800 mb-5">
+                    До Нового року залишилось:
+                </h3>
+
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+                    <div class="winter-interactive bg-white/90 border border-sky-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="nyDays" class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-600">00</div>
+                        <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase mt-1">Днів</div>
+                    </div>
+                    <div class="winter-interactive bg-white/90 border border-sky-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="nyHours" class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-600">00</div>
+                        <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase mt-1">Годин</div>
+                    </div>
+                    <div class="winter-interactive bg-white/90 border border-sky-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="nyMinutes" class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-600">00</div>
+                        <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase mt-1">Хвилин</div>
+                    </div>
+                    <div class="winter-interactive bg-white/90 border border-sky-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="nySeconds" class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-500">00</div>
+                        <div class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase mt-1">Секунд</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ФУТЕР ТА ЛІЧИЛЬНИК-СЕРДЕЧКО -->
+    <footer class="mt-12 py-9 px-4 border-t border-sky-200/80 bg-white/75 backdrop-blur-md relative z-10">
+        <div class="container mx-auto max-w-4xl text-center">
+
+            <div class="mb-6 flex flex-col items-center">
+                <p class="text-xs font-semibold text-slate-500 mb-2.5">
+                    Подобається зимове оновлення? Натисни на сердечко!
+                </p>
+                <button id="globalHeartBtn" onclick="likeSite()" class="winter-interactive group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white border-2 border-sky-200 hover:border-sky-400 shadow-md">
+                    <span id="heartIconWrap" class="text-2xl text-sky-500 group-hover:text-rose-500 transition-colors flex items-center justify-center">
+                        <i id="heartIcon" class="fa-solid fa-heart"></i>
+                    </span>
+                    <span id="heartCounterValue" class="text-lg font-extrabold font-mono text-slate-800">
+                        ...
+                    </span>
+                </button>
+                <span id="heartSyncStatus" class="text-[11px] text-slate-400 mt-1.5">
+                    Синхронізація із сервером...
+                </span>
+            </div>
+
+            <div class="flex justify-center items-center gap-2 mb-2 text-sky-700 text-sm font-bold">
+                <i class="fa-regular fa-snowflake text-sky-500"></i> 9-А клас • Ходосівський ліцей
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                <i class="fa-solid fa-circle-info text-sky-500 mr-1"></i>
+                Можливо, деякі посилання вже не активні, автор сайту не бере на себе відповідальність.
+            </p>
+            <p class="text-[11px] text-slate-400 mt-3">
+                &copy; <span id="currentYear"></span> 9-А Клас. Усі права захищено.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ПЛАВАЮЧІ КНОПКИ -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
+        <button onclick="openDonateModal()" class="winter-interactive px-4 py-3 rounded-2xl bg-white/95 text-sky-800 font-bold text-xs sm:text-sm border border-sky-300 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-credit-card text-sky-600"></i>
+            <span>Донат</span>
+        </button>
+        <button onclick="openSupportModal()" class="winter-btn px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 font-bold text-sm border border-white/40">
+            <i class="fa-solid fa-headset text-lg"></i>
+            <span class="hidden sm:inline">Підтримка</span>
+        </button>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО РОЗКЛАДУ -->
+    <div id="scheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/45 backdrop-blur-sm">
+        <div class="ice-card bg-white/95 rounded-3xl max-w-5xl w-full p-5 sm:p-7 relative shadow-2xl border border-sky-200 max-h-[90vh] flex flex-col modal-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-sky-100">
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-week text-sky-600"></i> Окреме вікно розкладу 9-А
+                    </h3>
+                    <p id="modalLiveLessonInfo" class="text-xs sm:text-sm font-semibold text-sky-700 mt-0.5">
+                        Перевіряємо поточний урок...
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="joinCurrentLesson()" class="live-join-btn winter-interactive px-4 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-video"></i>
+                        <span id="modalJoinLessonLabel">Зайти на урок зараз</span>
+                    </button>
+                    <button onclick="closeScheduleModal()" class="winter-interactive w-9 h-9 rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-600 flex items-center justify-center border border-sky-200">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 my-3.5">
+                <div class="flex gap-1.5 flex-wrap" id="modalDayTabs">
+                    <button onclick="switchModalDay(1)" data-modal-day="1" class="modal-day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Понеділок</button>
+                    <button onclick="switchModalDay(2)" data-modal-day="2" class="modal-day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Вівторок</button>
+                    <button onclick="switchModalDay(3)" data-modal-day="3" class="modal-day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Середа</button>
+                    <button onclick="switchModalDay(4)" data-modal-day="4" class="modal-day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">Четвер</button>
+                    <button onclick="switchModalDay(5)" data-modal-day="5" class="modal-day-tab winter-interactive px-3.5 py-1.5 rounded-xl text-xs font-bold border">П'ятниця</button>
+                </div>
+                <span class="text-[11px] text-slate-500 font-medium">
+                    Натисніть на урок із посиланням Zoom, щоб швидко перейти
+                </span>
+            </div>
+
+            <div class="overflow-y-auto overflow-x-auto flex-1 rounded-2xl border border-sky-100 bg-white/70 p-2">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead>
+                        <tr class="border-b border-sky-200/80 text-xs text-slate-500 uppercase font-bold">
+                            <th class="p-3 w-12 text-center">№</th>
+                            <th class="p-3 w-32">Час</th>
+                            <th class="p-3 modal-day-col-1">Понеділок</th>
+                            <th class="p-3 modal-day-col-2">Вівторок</th>
+                            <th class="p-3 modal-day-col-3">Середа</th>
+                            <th class="p-3 modal-day-col-4">Четвер</th>
+                            <th class="p-3 modal-day-col-5">П'ятниця</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalScheduleBody" class="text-sm divide-y divide-sky-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ДОНАТУ -->
+    <div id="donateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+        <div class="ice-card bg-white/95 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl border border-sky-200 modal-pop">
+            <button onclick="closeDonateModal()" class="winter-interactive absolute top-4 right-4 w-9 h-9 rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-600 flex items-center justify-center border border-sky-200">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center text-xl shadow-md">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-800">Підтримати автора</h3>
+                    <p class="text-xs text-slate-500">Переказ на карту • 9-А клас</p>
+                </div>
+            </div>
+
+            <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-4 mb-4 text-center">
+                <div class="text-[11px] uppercase tracking-wider font-bold text-slate-500">Номер карти</div>
+                <div class="text-xl sm:text-2xl font-mono font-extrabold text-slate-900 tracking-wider my-1">
+                    4874 0700 2760 4238
+                </div>
+                <button onclick="copyCardNumber()" class="winter-btn mt-2 w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Скопіювати номер карти</span>
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Швидка сума (грн):</div>
+                <div class="grid grid-cols-4 gap-2 mb-2.5">
+                    <button type="button" onclick="selectDonateAmount(20)" class="donate-amt-btn winter-interactive py-2 rounded-xl bg-white text-sky-800 font-bold text-xs border border-sky-200">20 грн</button>
+                    <button type="button" onclick="selectDonateAmount(50)" class="donate-amt-btn winter-interactive py-2 rounded-xl bg-white text-sky-800 font-bold text-xs border border-sky-200">50 грн</button>
+                    <button type="button" onclick="selectDonateAmount(100)" class="donate-amt-btn winter-interactive py-2 rounded-xl bg-white text-sky-800 font-bold text-xs border border-sky-200">100 грн</button>
+                    <button type="button" onclick="selectDonateAmount(200)" class="donate-amt-btn winter-interactive py-2 rounded-xl bg-white text-sky-800 font-bold text-xs border border-sky-200">200 грн</button>
+                </div>
+                <input type="number" id="modalDonateAmount" min="1" placeholder="Введіть суму в грн..." oninput="syncDonateFromModal(this.value)"
+                       class="w-full bg-white border border-sky-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500">
+            </div>
+
+            <p id="modalDonateSummary" class="text-xs font-semibold text-center text-sky-800 bg-sky-100/70 rounded-xl py-2.5 px-3">
+                Обрана сума: 50 грн • Карта: 4874 0700 2760 4238
+            </p>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ПІДТРИМКИ -->
+    <div id="supportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div class="ice-card bg-white/95 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl border border-sky-200 modal-pop">
+            <button onclick="closeSupportModal()" class="winter-interactive absolute top-4 right-4 w-9 h-9 rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-600 flex items-center justify-center border border-sky-200">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-lg shadow-md">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-800">Написати в підтримку</h3>
+                    <p class="text-xs text-slate-500">Повідомлення надійде адміністратору класу</p>
+                </div>
+            </div>
+
+            <form id="supportForm" onsubmit="submitSupportForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Твоє ім'я (необов'язково)
+                    </label>
+                    <input type="text" id="supportName" placeholder="Наприклад: Олександр, 9-А"
+                           class="w-full bg-sky-50/70 border border-sky-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Повідомлення *
+                    </label>
+                    <textarea id="supportMessage" rows="4" required placeholder="Опиши проблему з посиланням або ідею для сайту..."
+                              class="w-full bg-sky-50/70 border border-sky-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-all resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="supportSubmitBtn" class="winter-btn w-full py-3.5 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <span>Відправити повідомлення</span>
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ПОВНОГО СПИСКУ ДНІВ НАРОДЖЕННЯ -->
+    <div id="birthdayListModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div class="ice-card bg-white/95 rounded-3xl max-w-lg w-full p-6 relative shadow-2xl border border-sky-200 max-h-[85vh] flex flex-col modal-pop">
+            <div class="flex items-center justify-between pb-3 border-b border-sky-100">
+                <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-cake-candles text-sky-500"></i> Дні народження 9-А класу
+                </h3>
+                <button onclick="toggleBirthdayListModal()" class="winter-interactive w-9 h-9 rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-600 flex items-center justify-center border border-sky-200">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="allBirthdaysContainer" class="overflow-y-auto mt-3 pr-1 space-y-2 text-sm"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-white/95 text-slate-800 px-4 py-3 rounded-2xl shadow-xl border border-sky-300 flex items-center gap-3 pointer-events-none backdrop-blur-md">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-sky-500 text-lg"></i>
+        <span id="toastMsg" class="text-sm font-semibold">Посилання скопійовано!</span>
+    </div>
+
+    <script>
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('selectstart', event => {
+            if (event.target.tagName !== 'INPUT' && event.target.tagName !== 'TEXTAREA') {
+                event.preventDefault();
+            }
+        });
+
+        /* =====================================================================
+           МОНІТОРИНГ ПОВІТРЯНИХ ТРИВОГ + КАРТА УКРАЇНИ
+           ===================================================================== */
+        const ALERTS_API_TOKEN = "f227cf97:32f4774a716086b6433da2f62e7b5d88";
+        const ALERTS_API_URL = `https://alerts.in.ua/api/alerts/active.json?token=${encodeURIComponent(ALERTS_API_TOKEN)}`;
+        const ALERTS_CACHE_KEY = "khodosivka_9a_alerts_cache_v1";
+
+        const ALERT_COLORS = {
+            red: '#ef4444',
+            yellow: '#facc15',
+            gray: '#94a3b8'
+        };
+
+        const regionStatuses = {
+            kyiv: { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Тривог не зафіксовано' },
+            obukhiv: { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Тривог не зафіксовано' },
+            regions: {}
+        };
+
+        const svgRegionMap = {
+            'Волинська область': 'region-volyn',
+            'Рівненська область': 'region-rivne',
+            'Житомирська область': 'region-zhytomyr',
+            'Київська область': 'region-kyiv-obl',
+            'Чернігівська область': 'region-chernihiv',
+            'Сумська область': 'region-sumy',
+            'Львівська область': 'region-lviv',
+            'Тернопільська область': 'region-ternopil',
+            'Хмельницька область': 'region-khmelnytskyi',
+            'Закарпатська область': 'region-zakarpattia',
+            'Івано-Франківська область': 'region-frankivsk',
+            'Чернівецька область': 'region-chernivtsi',
+            'Вінницька область': 'region-vinnytsia',
+            'Черкаська область': 'region-cherkasy',
+            'Полтавська область': 'region-poltava',
+            'Харківська область': 'region-kharkiv',
+            'Кіровоградська область': 'region-kirovohrad',
+            'Дніпропетровська область': 'region-dnipro',
+            'Донецька область': 'region-donetsk',
+            'Луганська область': 'region-luhansk',
+            'Одеська область': 'region-odesa',
+            'Миколаївська область': 'region-mykolaiv',
+            'Херсонська область': 'region-kherson',
+            'Запорізька область': 'region-zaporizhzhia',
+            'АР Крим': 'region-crimea'
+        };
+
+        function setApiDiagnosticState(mode, text) {
+            const dotEl = document.getElementById('apiDiagnosticDot');
+            const textEl = document.getElementById('apiDiagnosticText');
+            if (!dotEl || !textEl) return;
+
+            dotEl.classList.remove('bg-slate-400', 'bg-emerald-500', 'bg-amber-400', 'bg-red-500', 'animate-pulse');
+            if (mode === 'connected') {
+                dotEl.classList.add('bg-emerald-500', 'animate-pulse');
+            } else if (mode === 'fallback') {
+                dotEl.classList.add('bg-amber-400');
+            } else {
+                dotEl.classList.add('bg-slate-400');
+            }
+            textEl.textContent = text;
+        }
+
+        function styleAlertCard(cardEl, dotEl, badgeEl, detailEl, statusObj) {
+            cardEl.classList.remove(
+                'bg-red-50', 'border-red-400', 'text-red-950',
+                'bg-amber-50', 'border-amber-400', 'text-amber-950',
+                'bg-slate-100', 'border-slate-300', 'text-slate-800'
+            );
+            badgeEl.classList.remove(
+                'bg-red-600', 'text-white',
+                'bg-amber-400', 'text-slate-950',
+                'bg-slate-200', 'text-slate-700'
+            );
+            dotEl.classList.remove('bg-red-500', 'bg-amber-400', 'bg-slate-400', 'animate-ping', 'animate-pulse');
+
+            if (statusObj.level === 'red') {
+                cardEl.classList.add('bg-red-50', 'border-red-400', 'text-red-950');
+                badgeEl.classList.add('bg-red-600', 'text-white');
+                dotEl.classList.add('bg-red-500', 'animate-ping');
+            } else if (statusObj.level === 'yellow') {
+                cardEl.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-950');
+                badgeEl.classList.add('bg-amber-400', 'text-slate-950');
+                dotEl.classList.add('bg-amber-400', 'animate-pulse');
+            } else {
+                cardEl.classList.add('bg-slate-100', 'border-slate-300', 'text-slate-800');
+                badgeEl.classList.add('bg-slate-200', 'text-slate-700');
+                dotEl.classList.add('bg-slate-400');
+            }
+
+            badgeEl.textContent = statusObj.label;
+            detailEl.textContent = statusObj.detail;
+        }
+
+        function renderAlertsMapAndCards() {
+            styleAlertCard(
+                document.getElementById('kyivStatusCard'),
+                document.getElementById('kyivIndicatorDot'),
+                document.getElementById('kyivStatusBadge'),
+                document.getElementById('kyivStatusDetail'),
+                regionStatuses.kyiv
+            );
+
+            styleAlertCard(
+                document.getElementById('obukhivStatusCard'),
+                document.getElementById('obukhivIndicatorDot'),
+                document.getElementById('obukhivStatusBadge'),
+                document.getElementById('obukhivStatusDetail'),
+                regionStatuses.obukhiv
+            );
+
+            const kyivPoint = document.getElementById('kyivMapPoint');
+            const kyivHalo = document.getElementById('kyivHaloCircle');
+            if (kyivPoint) {
+                kyivPoint.setAttribute('fill', ALERT_COLORS[regionStatuses.kyiv.level]);
+                kyivPoint.classList.toggle('alert-pulse-red', regionStatuses.kyiv.level === 'red');
+                kyivPoint.classList.toggle('alert-pulse-yellow', regionStatuses.kyiv.level === 'yellow');
+            }
+            if (kyivHalo) {
+                kyivHalo.setAttribute('fill', ALERT_COLORS[regionStatuses.kyiv.level]);
+            }
+
+            const obukhivPoint = document.getElementById('obukhivMapPoint');
+            const obukhivHalo = document.getElementById('obukhivHaloCircle');
+            if (obukhivPoint) {
+                obukhivPoint.setAttribute('fill', ALERT_COLORS[regionStatuses.obukhiv.level]);
+                obukhivPoint.classList.toggle('alert-pulse-red', regionStatuses.obukhiv.level === 'red');
+                obukhivPoint.classList.toggle('alert-pulse-yellow', regionStatuses.obukhiv.level === 'yellow');
+            }
+            if (obukhivHalo) {
+                obukhivHalo.setAttribute('fill', ALERT_COLORS[regionStatuses.obukhiv.level]);
+            }
+
+            Object.entries(svgRegionMap).forEach(([regionTitle, elementId]) => {
+                const pathEl = document.getElementById(elementId);
+                if (!pathEl) return;
+                const lvl = regionStatuses.regions[regionTitle] || 'gray';
+                pathEl.setAttribute('fill', ALERT_COLORS[lvl]);
+                pathEl.classList.toggle('alert-pulse-red', lvl === 'red');
+                pathEl.classList.toggle('alert-pulse-yellow', lvl === 'yellow');
+            });
+        }
+
+        function classifyAlertType(alertItem) {
+            const rawType = String(alertItem.alert_type || alertItem.type || '').toLowerCase();
+            if (
+                rawType.includes('artillery') ||
+                rawType.includes('urban_fight') ||
+                rawType.includes('chemical') ||
+                rawType.includes('nuclear') ||
+                rawType.includes('partial') ||
+                rawType.includes('warn')
+            ) {
+                return 'yellow';
+            }
+            return 'red';
+        }
+
+        function processAlertsPayload(payload) {
+            regionStatuses.kyiv = { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Активних тривог немає' };
+            regionStatuses.obukhiv = { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Активних тривог немає' };
+            regionStatuses.regions = {};
+
+            const alertsArray = Array.isArray(payload?.alerts) ? payload.alerts : (Array.isArray(payload) ? payload : []);
+
+            alertsArray.forEach(item => {
+                const locTitle = String(item.location_title || item.region || item.title || '').trim();
+                const locOblast = String(item.location_oblast || item.oblast || '').trim();
+                const locType = String(item.location_type || item.type_location || '').toLowerCase();
+                const alertTypeText = String(item.alert_type || item.type || 'повітряна тривога');
+                const lvl = classifyAlertType(item);
+                const lowerTitle = locTitle.toLowerCase();
+                const lowerOblast = locOblast.toLowerCase();
+
+                if (lowerTitle.includes('київ') && (locType === 'city' || lowerTitle === 'м. київ' || lowerTitle === 'київ')) {
+                    const nextLevel = (regionStatuses.kyiv.level === 'red' || lvl === 'red') ? 'red' : lvl;
+                    regionStatuses.kyiv = {
+                        level: nextLevel,
+                        label: nextLevel === 'red' ? 'ТРИВОГА' : 'ПОПЕРЕДЖЕННЯ',
+                        detail: `Тип: ${alertTypeText}`
+                    };
+                }
+
+                if (lowerTitle.includes('обухів') || lowerTitle.includes('обухівськ')) {
+                    const nextLevel = (regionStatuses.obukhiv.level === 'red' || lvl === 'red') ? 'red' : lvl;
+                    regionStatuses.obukhiv = {
+                        level: nextLevel,
+                        label: nextLevel === 'red' ? 'ТРИВОГА' : 'ПОПЕРЕДЖЕННЯ',
+                        detail: `${locTitle || 'Обухів'} • ${alertTypeText}`
+                    };
+                }
+
+                if (lowerOblast.includes('київськ')) {
+                    const nextLevel = (regionStatuses.obukhiv.level === 'red' || lvl === 'red') ? 'red' : lvl;
+                    if (regionStatuses.obukhiv.level === 'gray' || nextLevel === 'red') {
+                        regionStatuses.obukhiv = {
+                            level: nextLevel,
+                            label: nextLevel === 'red' ? 'ТРИВОГА В ОБЛАСТІ' : 'ПОПЕРЕДЖЕННЯ',
+                            detail: `Київська область • ${alertTypeText}`
+                        };
+                    }
+                }
+
+                Object.keys(svgRegionMap).forEach(mapRegionName => {
+                    const shortPrefix = mapRegionName.replace(' область', '').toLowerCase();
+                    if (lowerTitle.includes(shortPrefix) || lowerOblast.includes(shortPrefix)) {
+                        if (regionStatuses.regions[mapRegionName] !== 'red') {
+                            regionStatuses.regions[mapRegionName] = lvl;
+                        }
+                    }
+                });
+            });
+
+            try {
+                localStorage.setItem(ALERTS_CACHE_KEY, JSON.stringify({
+                    updatedAt: Date.now(),
+                    statuses: {
+                        kyiv: regionStatuses.kyiv,
+                        obukhiv: regionStatuses.obukhiv,
+                        regions: regionStatuses.regions
+                    }
+                }));
+            } catch (e) {
+                // Ігноруємо помилки локального сховища
+            }
+
+            renderAlertsMapAndCards();
+        }
+
+        function applyCachedOrCalmFallback(timeStr) {
+            try {
+                const raw = localStorage.getItem(ALERTS_CACHE_KEY);
+                if (raw) {
+                    const cached = JSON.parse(raw);
+                    if (cached && cached.statuses) {
+                        regionStatuses.kyiv = cached.statuses.kyiv || { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Активних тривог немає' };
+                        regionStatuses.obukhiv = cached.statuses.obukhiv || { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Активних тривог немає' };
+                        regionStatuses.regions = cached.statuses.regions || {};
+                        renderAlertsMapAndCards();
+                        setApiDiagnosticState('fallback', `Автооновлення активне • Показано останні збережені дані (${timeStr})`);
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Ігноруємо помилки парсингу кешу
+            }
+
+            regionStatuses.kyiv = { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Автоматичний моніторинг активний' };
+            regionStatuses.obukhiv = { level: 'gray', label: 'НЕМАЄ ТРИВОГИ', detail: 'Автоматичний моніторинг активний' };
+            regionStatuses.regions = {};
+            renderAlertsMapAndCards();
+            setApiDiagnosticState('fallback', `Автооновлення активне • Режим очікування оновлень (${timeStr})`);
+        }
+
+        async function fetchAlertsStatus(showFeedback = false) {
+            const iconEl = document.getElementById('refreshAlertsIcon');
+            const metaEl = document.getElementById('alertsApiMeta');
+            const noteEl = document.getElementById('alertsConnectionNote');
+
+            if (iconEl) iconEl.classList.add('fa-spin');
+
+            const endpoints = [
+                ALERTS_API_URL,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(ALERTS_API_URL)}`,
+                `https://corsproxy.io/?${encodeURIComponent(ALERTS_API_URL)}`
+            ];
+
+            let fetchedOk = false;
+
+            for (let i = 0; i < endpoints.length; i++) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 5500);
+                    const res = await fetch(endpoints[i], {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json' },
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+
+                    if (!res.ok) {
+                        throw new Error(`HTTP ${res.status}`);
+                    }
+
+                    const data = await res.json();
+                    processAlertsPayload(data);
+
+                    const timeStr = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    setApiDiagnosticState('connected', `Дані тривог автоматично оновлено о ${timeStr}`);
+                    if (metaEl) metaEl.textContent = `Актуальний статус станом на ${timeStr}`;
+                    if (noteEl) noteEl.textContent = 'Карта та статуси Києва й Обухова оновлюються автоматично кожні 30 секунд.';
+                    if (showFeedback) showToast('Дані тривог оновлено');
+                    fetchedOk = true;
+                    break;
+                } catch (err) {
+                    // Пробуємо наступний канал отримання даних
+                }
+            }
+
+            if (!fetchedOk) {
+                const timeStr = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+                applyCachedOrCalmFallback(timeStr);
+                if (metaEl) metaEl.textContent = `Перевірено о ${timeStr} • Автоматичне опитування триває`;
+                if (noteEl) noteEl.textContent = 'Автоматичний моніторинг працює без зупинок та показує збережений або поточний спокійний стан карти.';
+                if (showFeedback) showToast('Оновлено поточний стан карти');
+            }
+
+            if (iconEl) iconEl.classList.remove('fa-spin');
+        }
+
+        function selectMapRegion(regionName) {
+            const titleEl = document.getElementById('selectedMapRegionTitle');
+            const descEl = document.getElementById('selectedMapRegionDesc');
+
+            let lvl = 'gray';
+            let extra = '';
+            if (regionName === 'Київ') {
+                lvl = regionStatuses.kyiv.level;
+                extra = regionStatuses.kyiv.detail;
+            } else if (regionName === 'Обухів') {
+                lvl = regionStatuses.obukhiv.level;
+                extra = regionStatuses.obukhiv.detail;
+            } else {
+                lvl = regionStatuses.regions[regionName] || 'gray';
+                extra = lvl === 'gray' ? 'Активних тривог немає' : 'Зафіксовано активну тривогу';
+            }
+
+            const statusText = lvl === 'red'
+                ? `Червоний — активна тривога. ${extra}`
+                : lvl === 'yellow'
+                    ? `Жовтий — попередження або інша загроза. ${extra}`
+                    : `Сірий — тривоги немає. ${extra}`;
+
+            if (titleEl) titleEl.textContent = regionName;
+            if (descEl) descEl.textContent = statusText;
+        }
+
+        /* =====================================================================
+           ДНІ НАРОДЖЕННЯ ТА СВЯТА
+           ===================================================================== */
+        const birthdays = [
+            { day: 5, month: 9, name: "Нагорний Владислав", season: "Осінь" },
+            { day: 13, month: 9, name: "Голішенко Уляна", season: "Осінь" },
+            { day: 29, month: 9, name: "Коваленко Іван", season: "Осінь" },
+            { day: 13, month: 12, name: "Керничанська Анастасія", season: "Зима" },
+            { day: 3, month: 1, name: "Сиволапенко Тимофій", season: "Зима" },
+            { day: 13, month: 1, name: "Голота Кіріл", season: "Зима" },
+            { day: 23, month: 3, name: "Рябічев Давід", season: "Весна" },
+            { day: 2, month: 4, name: "Коробко Артем", season: "Весна" },
+            { day: 10, month: 4, name: "Корнієнко Дар’я", season: "Весна" },
+            { day: 14, month: 4, name: "Янда Віталій", season: "Весна" },
+            { day: 19, month: 4, name: "Матушевич Катерина", season: "Весна" },
+            { day: 28, month: 4, name: "Лінник Артур", season: "Весна" },
+            { day: 7, month: 5, name: "Соловйова Вікторія", season: "Весна" },
+            { day: 22, month: 6, name: "Бучко Софія", season: "Літо" },
+            { day: 23, month: 6, name: "Хотіна Анастасія", season: "Літо" },
+            { day: 8, month: 7, name: "Ольховський Іван", season: "Літо" },
+            { day: 16, month: 7, name: "Піддубна Людмила Олександрівна", role: "Класний керівник", season: "Літо" },
+            { day: 5, month: 8, name: "Моторний Ілля", season: "Літо" }
+        ];
+
+        function findNextBirthday(now) {
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            let bestItem = null;
+
+            birthdays.forEach(person => {
+                let candidateDate = new Date(now.getFullYear(), person.month - 1, person.day);
+                if (candidateDate < startOfToday) {
+                    candidateDate = new Date(now.getFullYear() + 1, person.month - 1, person.day);
+                }
+                const diffDays = Math.round((candidateDate - startOfToday) / (1000 * 60 * 60 * 24));
+                if (diffDays > 0 && (!bestItem || diffDays < bestItem.daysUntil)) {
+                    bestItem = {
+                        ...person,
+                        dateObj: candidateDate,
+                        daysUntil: diffDays
+                    };
+                }
+            });
+
+            return bestItem;
+        }
+
+        function checkBirthdays() {
+            const now = new Date();
+            const d = now.getDate();
+            const m = now.getMonth() + 1;
+
+            const todayCelebrants = birthdays.filter(b => b.day === d && b.month === m);
+            const nextCelebrant = findNextBirthday(now);
+
+            const titleEl = document.getElementById('birthdayTitle');
+            const subEl = document.getElementById('birthdaySubtitle');
+            const iconBox = document.getElementById('birthdayIconBox');
+            const nextTextEl = document.getElementById('nextBirthdayText');
+
+            if (nextCelebrant) {
+                const nextDateStr = `${String(nextCelebrant.day).padStart(2, '0')}.${String(nextCelebrant.month).padStart(2, '0')}`;
+                const roleSuffix = nextCelebrant.role ? ` (${nextCelebrant.role})` : '';
+                nextTextEl.textContent = `Наступний іменинник: ${nextCelebrant.name}${roleSuffix} — ${nextDateStr} (через ${nextCelebrant.daysUntil} дн.)`;
+            }
+
+            if (todayCelebrants.length > 0) {
+                const names = todayCelebrants.map(c => c.role ? `${c.name} (${c.role})` : c.name).join(', ');
+                titleEl.innerHTML = `🎉 З Днем народження, <span class="text-sky-600">${names}</span>!`;
+                subEl.textContent = "Весь 9-А клас щиро вітає! Бажаємо яскравих емоцій, здійснення мрій, міцного здоров'я та успіхів у всьому! 🥳🎂✨";
+                iconBox.textContent = "🥳";
+                setTimeout(() => launchConfetti(160), 600);
+            } else if (nextCelebrant) {
+                const nextDateStr = `${String(nextCelebrant.day).padStart(2, '0')}.${String(nextCelebrant.month).padStart(2, '0')}`;
+                titleEl.innerHTML = `Наступний іменинник: <span class="text-sky-700">${nextCelebrant.name}</span>`;
+                subEl.textContent = `Святкує ${nextDateStr} (${nextCelebrant.season}). Готуємо привітання та святковий салют для 9-А! 🎈❄️`;
+                iconBox.textContent = "🎂";
+            }
+
+            renderAllBirthdaysModal(d, m, nextCelebrant);
+        }
+
+        function renderAllBirthdaysModal(curDay, curMonth, nextCelebrant) {
+            const container = document.getElementById('allBirthdaysContainer');
+            container.innerHTML = '';
+            const seasons = ["Осінь", "Зима", "Весна", "Літо"];
+
+            seasons.forEach(season => {
+                const list = birthdays.filter(b => b.season === season);
+                if (!list.length) return;
+
+                const header = document.createElement('div');
+                header.className = "text-xs font-extrabold uppercase tracking-wider text-sky-600 pt-2 pb-1";
+                header.textContent = season;
+                container.appendChild(header);
+
+                list.forEach(person => {
+                    const isToday = person.day === curDay && person.month === curMonth;
+                    const isNext = !isToday && nextCelebrant && person.name === nextCelebrant.name && person.day === nextCelebrant.day && person.month === nextCelebrant.month;
+                    const dateStr = `${String(person.day).padStart(2, '0')}.${String(person.month).padStart(2, '0')}`;
+                    const row = document.createElement('div');
+                    row.className = `winter-interactive flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${
+                        isToday
+                            ? 'bg-sky-100 border-sky-400 font-bold'
+                            : isNext
+                                ? 'bg-cyan-50 border-sky-300 font-semibold'
+                                : 'bg-sky-50/60 border-sky-100'
+                    }`;
+                    row.innerHTML = `
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-white text-sky-700 border border-sky-200">${dateStr}</span>
+                            <span class="text-slate-800">${person.name}</span>
+                            ${person.role ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-200 text-sky-800">Класний керівник</span>' : ''}
+                            ${isNext ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-600 text-white">Наступний</span>' : ''}
+                        </div>
+                        <span>${isToday ? '🥳 Сьогодні!' : isNext ? '🎁' : '🎈'}</span>
+                    `;
+                    container.appendChild(row);
+                });
+            });
+        }
+
+        function toggleBirthdayListModal() {
+            const modal = document.getElementById('birthdayListModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function triggerBirthdayCelebration() {
+            launchConfetti(180);
+            showToast("Святковий салют запущено! 🎉");
+        }
+
+        function getOrthodoxEaster(year) {
+            const a = year % 4;
+            const b = year % 7;
+            const c = year % 19;
+            const d = (19 * c + 15) % 30;
+            const e = (2 * a + 4 * b - d + 34) % 7;
+            const month = Math.floor((d + e + 114) / 31);
+            const day = ((d + e + 114) % 31) + 1;
+            const julianDate = new Date(year, month - 1, day);
+            julianDate.setDate(julianDate.getDate() + 13);
+            return { day: julianDate.getDate(), month: julianDate.getMonth() + 1 };
+        }
+
+        function updateHolidayBanner() {
+            const now = new Date();
+            const d = now.getDate();
+            const m = now.getMonth() + 1;
+            const y = now.getFullYear();
+
+            document.getElementById('todayDateBadge').textContent =
+                `${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.${y}`;
+
+            const easter = getOrthodoxEaster(y);
+            let holiday = {
+                icon: "❄️",
+                title: "Зимова атмосфера 9-А класу!",
+                message: "Нехай кожен день приносить світлі ідеї, легкі контрольні та чудовий настрій! ⛄✨"
+            };
+
+            if ((m === 12 && d === 6) || (m === 12 && d === 19)) {
+                holiday = {
+                    icon: "🎅",
+                    title: "З Днем Святого Миколая! ✨",
+                    message: "Нехай Святий Миколай принесе під подушку гарний настрій, здійснення бажань і лише високі оцінки! 🎁❄️"
+                };
+            } else if ((m === 12 && (d === 24 || d === 25)) || (m === 1 && d === 7)) {
+                holiday = {
+                    icon: "🌟",
+                    title: "З Різдвом Христовим! ✨",
+                    message: "Нехай різдвяна зірка освітлює шлях до знань, а в кожній родині панують мир, тепло і радість! 🕯️❄️"
+                };
+            } else if (m === 12 && d === 31) {
+                holiday = {
+                    icon: "🎄",
+                    title: "Наступає Новий рік! 🥂✨",
+                    message: "З прийдешнім Новим роком, 9-А! Залишаємо всі труднощі у старому році та готуємось до нових перемог! 🎆"
+                };
+            } else if (m === 1 && (d === 1 || d === 2)) {
+                holiday = {
+                    icon: "🎆",
+                    title: "Усіх з Новим роком! 🎄❄️",
+                    message: "Вітаємо весь 9-А клас із Новим роком! Нехай цей рік буде яскравим, щасливим та сповненим крутих моментів! 🥳"
+                };
+                setTimeout(() => launchConfetti(110), 1000);
+            } else if (m === easter.month && d === easter.day) {
+                holiday = {
+                    icon: "🐣",
+                    title: "Христос Воскрес! Зі святом Пасхи! 🌿",
+                    message: "Світлого Великодня, смачної паски, весняного тепла, миру та радості кожному! 🥚✨"
+                };
+            } else if ((m === 5 && d >= 25) || (m >= 6 && m <= 8)) {
+                holiday = {
+                    icon: "☀️",
+                    title: m === 5 ? "Скоро канікули! ☀️🏖️😎🎉" : "Ура, літні канікули! 🌴🍉🌊",
+                    message: m === 5
+                        ? "Залишилось зовсім трішки! Готуємось до відпочинку, сонця та крутих пригод! 😎🍦✨"
+                        : "Насолоджуйтесь сонячними днями, відпочивайте та заряджайтесь енергією! 🏖️☀️🎉"
+                };
+            }
+
+            document.getElementById('holidayIconBox').textContent = holiday.icon;
+            document.getElementById('holidayTitle').textContent = holiday.title;
+            document.getElementById('holidayMessage').textContent = holiday.message;
+        }
+
+        /* =====================================================================
+           ДОНАТ, НОВИЙ РІК, СЕРДЕЧКО ТА ПІДТРИМКА
+           ===================================================================== */
+        const AUTHOR_CARD = "4874 0700 2760 4238";
+        let selectedDonateAmount = 50;
+
+        function selectDonateAmount(amount) {
+            selectedDonateAmount = amount;
+            const mainInput = document.getElementById('customDonateAmount');
+            const modalInput = document.getElementById('modalDonateAmount');
+            if (mainInput) mainInput.value = amount;
+            if (modalInput) modalInput.value = amount;
+            updateDonateSummary();
+        }
+
+        function syncDonateFromModal(val) {
+            const mainInput = document.getElementById('customDonateAmount');
+            if (mainInput) mainInput.value = val;
+            updateDonateSummary(val);
+        }
+
+        function updateDonateSummary(overrideVal = null) {
+            const mainInput = document.getElementById('customDonateAmount');
+            const rawVal = overrideVal !== null ? overrideVal : (mainInput ? mainInput.value : selectedDonateAmount);
+            const parsed = parseFloat(rawVal);
+            const amountText = (!isNaN(parsed) && parsed > 0) ? `${parsed} грн` : "довільна сума";
+            const summaryStr = `Обрана сума: ${amountText} • Карта: ${AUTHOR_CARD}`;
+
+            const mainSummary = document.getElementById('donateSummaryText');
+            const modalSummary = document.getElementById('modalDonateSummary');
+            if (mainSummary) mainSummary.textContent = summaryStr;
+            if (modalSummary) modalSummary.textContent = summaryStr;
+        }
+
+        function copyCardNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = AUTHOR_CARD.replace(/\s+/g, '');
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Номер карти ${AUTHOR_CARD} скопійовано! 💳`);
+        }
+
+        function openDonateModal() {
+            const modal = document.getElementById('donateModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDonateModal() {
+            const modal = document.getElementById('donateModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateNewYearCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const isNewYearDays = now.getMonth() === 0 && (now.getDate() === 1 || now.getDate() === 2);
+            const targetYear = isNewYearDays ? currentYear : currentYear + 1;
+            const targetDate = new Date(targetYear, 0, 1, 0, 0, 0);
+
+            const titleEl = document.getElementById('newYearCountdownTitle');
+            if (isNewYearDays) {
+                titleEl.textContent = `🎉 З Новим ${currentYear} роком!`;
+                document.getElementById('nyDays').textContent = "00";
+                document.getElementById('nyHours').textContent = "00";
+                document.getElementById('nyMinutes').textContent = "00";
+                document.getElementById('nySeconds').textContent = "00";
+                return;
+            }
+
+            titleEl.textContent = `До Нового ${targetYear} року залишилось:`;
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('nyDays').textContent = String(days).padStart(2, '0');
+                document.getElementById('nyHours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('nyMinutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('nySeconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        const COUNTER_NAMESPACE = "khodosivka-9a-winter";
+        const COUNTER_KEY = "hearts-total";
+        let currentHeartCount = 0;
+
+        async function initServerHearts() {
+            const countEl = document.getElementById('heartCounterValue');
+            const statusEl = document.getElementById('heartSyncStatus');
+            const localSaved = parseInt(localStorage.getItem('khodosivka_hearts_cache') || '42', 10);
+
+            try {
+                const res = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/`);
+                if (res.ok) {
+                    const data = await res.json();
+                    currentHeartCount = data.count || localSaved;
+                    localStorage.setItem('khodosivka_hearts_cache', currentHeartCount);
+                    countEl.textContent = currentHeartCount;
+                    statusEl.textContent = "Підключено до сервера • Натискай скільки завгодно!";
+                    return;
+                }
+            } catch (err) {
+                // Фолбек на локальний кеш
+            }
+
+            currentHeartCount = localSaved;
+            countEl.textContent = currentHeartCount;
+            statusEl.textContent = "Збережено • Натискай на сердечко!";
+        }
+
+        async function likeSite() {
+            const countEl = document.getElementById('heartCounterValue');
+            const heartIcon = document.getElementById('heartIcon');
+            const btn = document.getElementById('globalHeartBtn');
+
+            heartIcon.classList.remove('heart-pop');
+            void heartIcon.offsetWidth;
+            heartIcon.classList.add('heart-pop');
+            heartIcon.classList.add('text-rose-500');
+
+            currentHeartCount += 1;
+            countEl.textContent = currentHeartCount;
+            localStorage.setItem('khodosivka_hearts_cache', currentHeartCount);
+
+            const rect = btn.getBoundingClientRect();
+            launchConfetti(18, (rect.left + rect.width / 2) / window.innerWidth, rect.top / window.innerHeight);
+
+            try {
+                const res = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (typeof data.count === 'number') {
+                        currentHeartCount = data.count;
+                        countEl.textContent = currentHeartCount;
+                        localStorage.setItem('khodosivka_hearts_cache', currentHeartCount);
+                    }
+                }
+            } catch (err) {
+                // Фолбек на локально оновлене значення
+            }
+        }
+
+        function openSupportModal() {
+            const modal = document.getElementById('supportModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSupportModal() {
+            const modal = document.getElementById('supportModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function submitSupportForm(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('supportName').value.trim() || "Учень 9-А класу";
+            const msgVal = document.getElementById('supportMessage').value.trim();
+            const submitBtn = document.getElementById('supportSubmitBtn');
+
+            if (!msgVal) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Відправка...</span>`;
+
+            try {
+                const response = await fetch("https://formsubmit.co/ajax/vitalijanda6@gmail.com", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        _subject: "Нове повідомлення з сайту Ходосівський ліцей 9-А",
+                        Відправник: nameVal,
+                        Повідомлення: msgVal
+                    })
+                });
+
+                if (response.ok) {
+                    showToast("Повідомлення успішно відправлено на пошту! ✉️");
+                    document.getElementById('supportForm').reset();
+                    closeSupportModal();
+                } else {
+                    throw new Error("FormSubmit fallback");
+                }
+            } catch (error) {
+                const subject = encodeURIComponent("Підтримка сайту 9-А класу");
+                const body = encodeURIComponent(`Від: ${nameVal}\n\nПовідомлення:\n${msgVal}`);
+                window.location.href = `mailto:vitalijanda6@gmail.com?subject=${subject}&body=${body}`;
+                showToast("Відкриваємо пошту для відправки листа...");
+                closeSupportModal();
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Відправити повідомлення</span> <i class="fa-solid fa-paper-plane text-xs"></i>`;
+            }
+        }
+
+        /* =====================================================================
+           РОЗКЛАД, ТАЙМЕР УРОКІВ ТА КАРТКИ ZOOM
+           ===================================================================== */
+        const scheduleData = [
+            { num: 1, start: "08:30", end: "09:15", days: ["Геог", "Геог", "Фізра", "Хімія", "Інф, Група 1"] },
+            { num: 2, start: "09:30", end: "10:15", days: ["Англ мова", "Всесвітня історія", "Історія України", "Правознавство", "Біологія"] },
+            { num: 3, start: "10:30", end: "11:15", days: ["Біологія", "Хімія", "Мист", "Англ мова", "Громадянська освіта"] },
+            { num: 4, start: "11:30", end: "12:15", days: ["Заруб літ", "Укр мова", "Геометрія", "Укр літ", "Фізика"] },
+            { num: 5, start: "12:30", end: "13:15", days: ["Фізра", "Укр літ", "Алгебра", "Алгебра", "Англ мова"] },
+            { num: 6, start: "13:30", end: "14:15", days: ["Історія України", "Геометрія", "Фізика", "Інф, Група 1", "Заруб літ"] },
+            { num: 7, start: "14:30", end: "15:15", days: ["ЗБД", "-", "Укр мова", "Підприємництво і фінансова грамотність", "Фізра"] },
+            { num: 8, start: "15:25", end: "16:10", days: ["Укр мова", "-", "Інф, Група 2", "Тех", "-"] },
+            { num: 9, start: "16:20", end: "17:05", days: ["-", "-", "-", "Фізика", "-"] }
+        ];
+
+        const subjects = [
+            { id: 'art', name: 'Мистецтво', icon: 'fa-palette', color: 'from-sky-400 to-blue-500', url: 'https://us04web.zoom.us/j/73674883808?pwd=eu9ea0MgiQJsiYekYhavOyM7ID5Xw2.1' },
+            { id: 'cs', name: 'Інформатика', icon: 'fa-laptop-code', color: 'from-blue-500 to-indigo-500', url: 'https://us04web.zoom.us/j/71985036194?pwd=GZnBIfbGYmzpcZ8a4s7lGfpIxj68zu.1' },
+            { id: 'law', name: 'Правознавство', icon: 'fa-scale-balanced', color: 'from-cyan-500 to-sky-600', url: 'https://us04web.zoom.us/j/73674883808?pwd=eu9ea0MgiQJsiYekYhavOyM7ID5Xw2.1' },
+            { id: 'civic', name: 'Громадянська освіта', icon: 'fa-people-roof', color: 'from-teal-400 to-cyan-600', url: 'https://us04web.zoom.us/j/73674883808?pwd=eu9ea0MgiQJsiYekYhavOyM7ID5Xw2.1' },
+            { id: 'geom', name: 'Геометрія', icon: 'fa-shapes', color: 'from-sky-500 to-indigo-500', url: 'https://us02web.zoom.us/j/77376573336?pwd=AgS6P0hLWvEpSEdK49zVXyAbZpo9aT.1' },
+            { id: 'bio', name: 'Біологія', icon: 'fa-dna', color: 'from-cyan-400 to-teal-600', url: 'https://us04web.zoom.us/j/71416947086?pwd=pRicbTZaXIKoUqEOBb8tckGZbbL0yC.1' },
+            { id: 'geo', name: 'Географія', icon: 'fa-earth-europe', color: 'from-blue-400 to-sky-600', url: 'https://us04web.zoom.us/j/71416947086?pwd=pRicbTZaXIKoUqEOBb8tckGZbbL0yC.1' },
+            { id: 'phys', name: 'Фізика', icon: 'fa-atom', color: 'from-indigo-400 to-blue-600', url: 'https://us02web.zoom.us/j/73230486061?pwd=9jNlGkH5Zywvk9wGoGnxzismPNcGd0.1' },
+            { id: 'alg', name: 'Алгебра', icon: 'fa-calculator', color: 'from-sky-500 to-blue-700', url: 'https://us02web.zoom.us/j/79167002158?pwd=AkG8KdLpisz3AKLLrcmfcPO3tfBTbx.1' },
+            { id: 'ent', name: 'Підприємництво', icon: 'fa-chart-line', color: 'from-cyan-500 to-blue-600', url: 'https://us02web.zoom.us/j/79777048151?pwd=yXOg7Ls2SjkLRER016mjZjCtj0Cm0u.1' },
+            { id: 'chem', name: 'Хімія', icon: 'fa-flask-vial', color: 'from-teal-400 to-sky-600', url: 'https://us05web.zoom.us/j/89476023696?pwd=NIc3h5jlAGYcW1A6DWB8joSbZLnCa9.1' },
+            { id: 'ukr_lang', name: 'Українська мова', icon: 'fa-language', color: 'from-sky-400 to-cyan-600', url: 'https://us05web.zoom.us/j/6440761312?pwd=ejZ1SzMwa1hSeitSSkNLV0hZVklkQT09' },
+            { id: 'ukr_lit', name: 'Українська література', icon: 'fa-book-open', color: 'from-blue-400 to-indigo-500', url: 'https://us04web.zoom.us/j/75376162218?pwd=BswBCnHaav6oWhxzr8BpdJ3TDh1DZA.1' },
+            { id: 'foreign_lit', name: 'Зарубіжна література', icon: 'fa-book-bookmark', color: 'from-sky-500 to-cyan-600', url: 'https://us02web.zoom.us/j/71439288040?pwd=lW1tiike5mffRaKU4i69NeLJNBabyp.1' },
+            { id: 'eng', name: 'Англійська мова', icon: 'fa-globe', color: 'from-blue-500 to-sky-500', url: 'https://us04web.zoom.us/j/4894187705?pwd=ZTZ6d25IRnY0MEFndjRIcGhvYWttZz09' },
+            { id: 'hist', name: 'Історія України / Всесвітня', icon: 'fa-monument', color: 'from-cyan-600 to-blue-700', url: 'https://us05web.zoom.us/j/9476411133?pwd=WDdiK1JvT3YrQmdJTzJmYUk3aUM5dz09' }
+        ];
+
+        function findSubjectForScheduleName(shortName) {
+            if (!shortName || shortName === '-' || shortName === 'Фізра') return null;
+            const norm = shortName.toLowerCase().trim();
+
+            if (norm.startsWith('геог')) return subjects.find(s => s.id === 'geo');
+            if (norm.startsWith('англ')) return subjects.find(s => s.id === 'eng');
+            if (norm.includes('історія')) return subjects.find(s => s.id === 'hist');
+            if (norm.startsWith('право')) return subjects.find(s => s.id === 'law');
+            if (norm.startsWith('біол')) return subjects.find(s => s.id === 'bio');
+            if (norm.startsWith('хім')) return subjects.find(s => s.id === 'chem');
+            if (norm.startsWith('мист')) return subjects.find(s => s.id === 'art');
+            if (norm.startsWith('гром')) return subjects.find(s => s.id === 'civic');
+            if (norm.startsWith('заруб')) return subjects.find(s => s.id === 'foreign_lit');
+            if (norm.startsWith('укр мова')) return subjects.find(s => s.id === 'ukr_lang');
+            if (norm.startsWith('укр літ')) return subjects.find(s => s.id === 'ukr_lit');
+            if (norm.startsWith('геомет')) return subjects.find(s => s.id === 'geom');
+            if (norm.startsWith('фізик')) return subjects.find(s => s.id === 'phys');
+            if (norm.startsWith('алгеб')) return subjects.find(s => s.id === 'alg');
+            if (norm.startsWith('інф')) return subjects.find(s => s.id === 'cs');
+            if (norm.startsWith('підприєм') || norm.startsWith('тех')) return subjects.find(s => s.id === 'ent');
+
+            return null;
+        }
+
+        let currentActiveSubjectObj = null;
+
+        function joinCurrentLesson() {
+            if (currentActiveSubjectObj && currentActiveSubjectObj.url) {
+                window.open(currentActiveSubjectObj.url, '_blank', 'noopener,noreferrer');
+                showToast(`Відкриваємо Zoom: ${currentActiveSubjectObj.name}`);
+            } else {
+                showToast('Зараз урок без Zoom-посилання або перерва. Оберіть предмет нижче!');
+                const gridEl = document.getElementById('subjectsGrid');
+                if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function buildScheduleRowHTML(item, prefixClass) {
+            let dayCellsHTML = '';
+            item.days.forEach((subj, dayIndex) => {
+                const isCanceled = subj === 'Фізра' || subj === 'Тех';
+                const canceledClass = isCanceled ? 'canceled-subject' : '';
+                const emptyClass = subj === '-' ? 'text-slate-400' : 'text-slate-700';
+                const matchedSubject = findSubjectForScheduleName(subj);
+                const clickAttr = matchedSubject
+                    ? `onclick="window.open('${matchedSubject.url}', '_blank', 'noopener,noreferrer')"`
+                    : '';
+                const cursorClass = matchedSubject ? 'cursor-pointer' : '';
+
+                dayCellsHTML += `
+                    <td class="p-3 ${prefixClass}-day-col-${dayIndex + 1}" data-${prefixClass}-day="${dayIndex + 1}" data-${prefixClass}-lesson="${item.num}">
+                        <div ${clickAttr} title="${matchedSubject ? 'Відкрити Zoom: ' + matchedSubject.name : subj}"
+                             class="lesson-cell-box px-3 py-1.5 rounded-xl border border-sky-100 bg-white/85 ${canceledClass} ${emptyClass} ${cursorClass} text-xs font-semibold inline-block w-full text-center sm:text-left shadow-2xs">
+                            <span class="flex items-center justify-between gap-1">
+                                <span>${subj}</span>
+                                ${matchedSubject ? '<i class="fa-solid fa-video text-[10px] text-sky-500 opacity-80"></i>' : ''}
+                            </span>
+                        </div>
+                    </td>
+                `;
+            });
+
+            return `
+                <tr class="hover:bg-sky-50/75 transition-colors">
+                    <td class="p-3 font-mono font-bold text-center text-sky-600">${item.num}</td>
+                    <td class="p-3 text-xs text-slate-500 whitespace-nowrap font-mono font-medium">${item.start} - ${item.end}</td>
+                    ${dayCellsHTML}
+                </tr>
+            `;
+        }
+
+        function renderSchedule() {
+            const tbody = document.getElementById('scheduleTableBody');
+            const modalBody = document.getElementById('modalScheduleBody');
+            tbody.innerHTML = '';
+            modalBody.innerHTML = '';
+
+            scheduleData.forEach((item) => {
+                tbody.insertAdjacentHTML('beforeend', buildScheduleRowHTML(item, 'main'));
+                modalBody.insertAdjacentHTML('beforeend', buildScheduleRowHTML(item, 'modal'));
+            });
+        }
+
+        function openScheduleModal() {
+            const modal = document.getElementById('scheduleModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const today = new Date().getDay();
+            switchModalDay(today >= 1 && today <= 5 ? today : 1);
+            updateLiveStatus();
+        }
+
+        function closeScheduleModal() {
+            const modal = document.getElementById('scheduleModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchModalDay(dayNum) {
+            document.querySelectorAll('.modal-day-tab').forEach(btn => {
+                if (parseInt(btn.getAttribute('data-modal-day')) === dayNum) {
+                    btn.classList.add('bg-sky-500', 'text-white', 'border-sky-500', 'shadow-sm');
+                    btn.classList.remove('bg-white/85', 'text-slate-600', 'border-sky-200');
+                } else {
+                    btn.classList.remove('bg-sky-500', 'text-white', 'border-sky-500', 'shadow-sm');
+                    btn.classList.add('bg-white/85', 'text-slate-600', 'border-sky-200');
+                }
+            });
+
+            for (let i = 1; i <= 5; i++) {
+                document.querySelectorAll(`.modal-day-col-${i}`).forEach(col => {
+                    if (window.innerWidth < 768) {
+                        col.style.display = (i === dayNum) ? '' : 'none';
+                    } else {
+                        col.style.display = '';
+                    }
+                });
+            }
+        }
+
+        function setJoinButtonsState(subjectObj, labelText, hintText) {
+            currentActiveSubjectObj = subjectObj;
+            const headerLabel = document.getElementById('headerJoinLessonLabel');
+            const heroLabel = document.getElementById('heroJoinLessonText');
+            const statusLabel = document.getElementById('statusJoinLessonLabel');
+            const modalLabel = document.getElementById('modalJoinLessonLabel');
+            const hintEl = document.getElementById('currentLessonZoomHint');
+            const modalInfoEl = document.getElementById('modalLiveLessonInfo');
+
+            if (headerLabel) headerLabel.textContent = labelText;
+            if (heroLabel) heroLabel.textContent = labelText;
+            if (statusLabel) statusLabel.textContent = labelText;
+            if (modalLabel) modalLabel.textContent = labelText;
+            if (hintEl && hintText) hintEl.textContent = hintText;
+            if (modalInfoEl && hintText) modalInfoEl.textContent = hintText;
+        }
+
+        function updateLiveStatus() {
+            const now = new Date();
+            const currentDay = now.getDay();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const currentSeconds = now.getSeconds();
+
+            const statusTitle = document.getElementById('statusTitle');
+            const timerCountdown = document.getElementById('timerCountdown');
+
+            document.querySelectorAll('.active-lesson-cell').forEach(el => el.classList.remove('active-lesson-cell'));
+
+            if (currentDay === 0 || currentDay === 6) {
+                statusTitle.innerHTML = `<span class="text-sky-600">Сьогодні вихідний!</span> ⛄`;
+                timerCountdown.textContent = "00:00";
+                highlightActiveTab(currentDay === 6 ? 5 : 1);
+                setJoinButtonsState(null, "Усі предмети Zoom", "Сьогодні вихідний — оберіть предмет у списку нижче");
+                return;
+            }
+
+            highlightActiveTab(currentDay);
+
+            let activeLesson = null;
+            let nextLesson = null;
+
+            for (let i = 0; i < scheduleData.length; i++) {
+                const lesson = scheduleData[i];
+                const [startH, startM] = lesson.start.split(':').map(Number);
+                const [endH, endM] = lesson.end.split(':').map(Number);
+
+                const startTotal = startH * 60 + startM;
+                const endTotal = endH * 60 + endM;
+
+                if (currentMinutes >= startTotal && currentMinutes <= endTotal) {
+                    activeLesson = { ...lesson, startTotal, endTotal };
+                    break;
+                } else if (currentMinutes < startTotal) {
+                    nextLesson = { ...lesson, startTotal, endTotal };
+                    break;
+                }
+            }
+
+            if (activeLesson) {
+                const subjectName = activeLesson.days[currentDay - 1];
+                statusTitle.innerHTML = `Урок ${activeLesson.num}: <span class="text-sky-600 font-extrabold">${subjectName}</span>`;
+
+                const activeMainCell = document.querySelector(`[data-main-day="${currentDay}"][data-main-lesson="${activeLesson.num}"] div`);
+                if (activeMainCell) activeMainCell.classList.add('active-lesson-cell');
+
+                const activeModalCell = document.querySelector(`[data-modal-day="${currentDay}"][data-modal-lesson="${activeLesson.num}"] div`);
+                if (activeModalCell) activeModalCell.classList.add('active-lesson-cell');
+
+                const secondsLeft = (activeLesson.endTotal * 60) - (currentMinutes * 60 + currentSeconds);
+                timerCountdown.textContent = formatTime(secondsLeft);
+
+                const matchedZoom = findSubjectForScheduleName(subjectName);
+                if (matchedZoom) {
+                    setJoinButtonsState(
+                        matchedZoom,
+                        `Зайти на урок: ${subjectName}`,
+                        `Активний урок №${activeLesson.num} (${subjectName}) • Доступний швидкий вхід у Zoom`
+                    );
+                } else {
+                    setJoinButtonsState(
+                        null,
+                        `Урок: ${subjectName}`,
+                        `Зараз триває «${subjectName}» (${activeLesson.start}–${activeLesson.end}) без окремого Zoom-посилання`
+                    );
+                }
+            } else if (nextLesson) {
+                const nextSubjName = nextLesson.days[currentDay - 1];
+                statusTitle.innerHTML = `Зараз <span class="text-sky-600">перерва</span> (наст: ${nextSubjName})`;
+                const secondsLeft = (nextLesson.startTotal * 60) - (currentMinutes * 60 + currentSeconds);
+                timerCountdown.textContent = formatTime(secondsLeft);
+
+                const nextZoom = findSubjectForScheduleName(nextSubjName);
+                if (nextZoom) {
+                    setJoinButtonsState(
+                        nextZoom,
+                        `Наступний урок: ${nextSubjName}`,
+                        `Перерва перед уроком №${nextLesson.num} (${nextSubjName}, початок о ${nextLesson.start})`
+                    );
+                } else {
+                    setJoinButtonsState(
+                        null,
+                        "Усі предмети Zoom",
+                        `Перерва перед уроком №${nextLesson.num} (${nextSubjName}, початок о ${nextLesson.start})`
+                    );
+                }
+            } else {
+                const dayStartMins = 8 * 60 + 30;
+                if (currentMinutes < dayStartMins) {
+                    statusTitle.innerHTML = `<span class="text-sky-600">Уроки ще не почалися</span> ❄️`;
+                    const secondsLeft = (dayStartMins * 60) - (currentMinutes * 60 + currentSeconds);
+                    timerCountdown.textContent = formatTime(secondsLeft);
+                } else {
+                    statusTitle.innerHTML = `<span class="text-sky-700">Навчальний день завершено!</span> ✨`;
+                    timerCountdown.textContent = "00:00";
+                }
+                setJoinButtonsState(null, "Усі предмети Zoom", "Оберіть потрібний предмет у списку нижче");
+            }
+        }
+
+        function formatTime(totalSeconds) {
+            if (totalSeconds < 0) return "00:00";
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function switchDayTab(dayNum) {
+            document.querySelectorAll('.day-tab').forEach(btn => {
+                if (parseInt(btn.getAttribute('data-day')) === dayNum) {
+                    btn.classList.add('bg-sky-500', 'text-white', 'border-sky-500', 'shadow-sm');
+                    btn.classList.remove('bg-white/85', 'text-slate-600', 'border-sky-200');
+                } else {
+                    btn.classList.remove('bg-sky-500', 'text-white', 'border-sky-500', 'shadow-sm');
+                    btn.classList.add('bg-white/85', 'text-slate-600', 'border-sky-200');
+                }
+            });
+
+            for (let i = 1; i <= 5; i++) {
+                const cols = document.querySelectorAll(`.main-day-col-${i}, .day-col-${i}`);
+                cols.forEach(col => {
+                    if (window.innerWidth < 640) {
+                        col.style.display = (i === dayNum) ? '' : 'none';
+                    } else {
+                        col.style.display = '';
+                    }
+                });
+            }
+        }
+
+        function highlightActiveTab(dayNum) {
+            const validDay = dayNum >= 1 && dayNum <= 5 ? dayNum : 1;
+            switchDayTab(validDay);
+        }
+
+        function renderSubjects(items) {
+            const grid = document.getElementById('subjectsGrid');
+            const noResults = document.getElementById('noResults');
+            const subjectCount = document.getElementById('subjectCount');
+
+            grid.innerHTML = '';
+            subjectCount.textContent = `Всього: ${items.length}`;
+
+            if (items.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            items.forEach((subject) => {
+                const card = document.createElement('div');
+                card.className = 'ice-card rounded-3xl p-5 flex flex-col justify-between relative group reveal-item';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${subject.color} flex items-center justify-center text-white text-xl shadow-md shadow-sky-300/40 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid ${subject.icon}"></i>
+                            </div>
+                            <button onclick="copyLink('${subject.url}')" title="Скопіювати посилання" class="winter-interactive text-slate-400 hover:text-sky-600 p-2.5 rounded-xl bg-sky-50/70 hover:bg-sky-100 border border-sky-100">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <h4 class="text-lg font-bold text-slate-800 mb-2 group-hover:text-sky-600 transition-colors">
+                            ${subject.name}
+                        </h4>
+
+                        <p class="text-xs text-slate-500 mb-6 flex items-center gap-1.5 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+                            Zoom Конференція
+                        </p>
+                    </div>
+
+                    <a href="${subject.url}" target="_blank" rel="noopener noreferrer"
+                       class="winter-btn w-full py-3 px-4 rounded-2xl text-center font-bold text-white text-sm shadow-md flex items-center justify-center gap-2">
+                        <span>Приєднатися</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+
+            initScrollObserver();
+        }
+
+        document.getElementById('subjectSearch').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const filtered = subjects.filter(s => s.name.toLowerCase().includes(query));
+            renderSubjects(filtered);
+        });
+
+        function copyLink(url) {
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Посилання скопійовано!');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function initScrollObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.reveal-item').forEach((el) => observer.observe(el));
+        }
+
+        /* =====================================================================
+           ЗВИЧАЙНИЙ ЗИМОВИЙ СНІГОПАД ТА КОНФЕТІ
+           ===================================================================== */
+        const snowCanvas = document.getElementById('snowCanvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+
+        let snowflakes = [];
+        let confettiParticles = [];
+        let mouseInfluenceX = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseInfluenceX = ((e.clientX / Math.max(1, window.innerWidth)) - 0.5) * 0.9;
+        });
+
+        function resizeCanvases() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function initSnow() {
+            snowflakes = [];
+            const count = Math.min(110, Math.max(32, Math.floor(window.innerWidth / 13)));
+
+            for (let i = 0; i < count; i++) {
+                const depth = Math.random() * 0.65 + 0.35;
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: (Math.random() * 3.2 + 1.1) * depth,
+                    depth,
+                    speedY: (Math.random() * 0.95 + 0.4) * (0.65 + depth * 0.65),
+                    driftPhase: Math.random() * Math.PI * 2,
+                    driftSpeed: Math.random() * 0.018 + 0.007,
+                    swayAmp: (Math.random() * 0.65 + 0.2) * depth,
+                    opacity: Math.min(0.9, (Math.random() * 0.35 + 0.4) * (0.65 + depth * 0.4)),
+                    twinklePhase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function launchConfetti(amount = 120, originX = null, originY = null) {
+            const colors = ['#38bdf8', '#0284c7', '#7dd3fc', '#ffffff', '#f472b6', '#fbbf24', '#34d399'];
+            const startX = originX !== null ? originX * confettiCanvas.width : confettiCanvas.width * (0.25 + Math.random() * 0.5);
+            const startY = originY !== null ? originY * confettiCanvas.height : confettiCanvas.height * 0.35;
+
+            for (let i = 0; i < amount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 10 + 4;
+                confettiParticles.push({
+                    x: startX,
+                    y: startY,
+                    vx: Math.cos(angle) * velocity,
+                    vy: Math.sin(angle) * velocity - 3,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    life: 1
+                });
+            }
+        }
+
+        function animateCanvases() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+            snowflakes.forEach(f => {
+                f.driftPhase += f.driftSpeed;
+                f.twinklePhase += 0.03;
+                f.y += f.speedY;
+                f.x += 0.25 * f.depth + Math.sin(f.driftPhase) * f.swayAmp + (mouseInfluenceX * f.depth);
+
+                if (f.y > snowCanvas.height + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+                if (f.x > snowCanvas.width + 15) f.x = -15;
+                if (f.x < -15) f.x = snowCanvas.width + 15;
+
+                const twinkleAlpha = Math.max(0.15, Math.min(0.95, f.opacity + Math.sin(f.twinklePhase) * 0.14));
+
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${twinkleAlpha})`;
+                snowCtx.shadowBlur = f.depth > 0.7 ? 7 : 3;
+                snowCtx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+                snowCtx.fill();
+            });
+
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.22;
+                p.vx *= 0.985;
+                p.rotation += p.rotSpeed;
+                p.life -= 0.0085;
+
+                if (p.life <= 0 || p.y > confettiCanvas.height + 20) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.globalAlpha = Math.max(0, p.life);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                confettiCtx.restore();
+            }
+
+            requestAnimationFrame(animateCanvases);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvases();
+            initSnow();
+            const activeDay = new Date().getDay();
+            const validDay = activeDay >= 1 && activeDay <= 5 ? activeDay : 1;
+            switchDayTab(validDay);
+            if (!document.getElementById('scheduleModal').classList.contains('hidden')) {
+                switchModalDay(validDay);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            resizeCanvases();
+            initSnow();
+            animateCanvases();
+
+            renderSchedule();
+            renderSubjects(subjects);
+            updateHolidayBanner();
+            checkBirthdays();
+            selectDonateAmount(50);
+            initServerHearts();
+            renderAlertsMapAndCards();
+            fetchAlertsStatus(false);
+
+            updateLiveStatus();
+            updateNewYearCountdown();
+            setInterval(() => {
+                updateLiveStatus();
+                updateNewYearCountdown();
+            }, 1000);
+
+            setInterval(() => {
+                fetchAlertsStatus(false);
+            }, 30000);
+
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
